@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Counter — Answer to Sell</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Cinema Marquee HUD -->
+    <header class="hud">
+      <div class="hud-brand">
+        <div class="marquee-icon">🎟️</div>
+        <div>
+          <span class="badge">GAME 8 • FIFO QUEUE</span>
+          <h1>Grand Theatre Counter</h1>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">LIVES</span>
+          <span class="stat-value hearts" id="hud-lives">♥♥♥</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value score" id="hud-score">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TICKETS SOLD</span>
+          <div class="sold-wrap">
+            <span class="stat-value sold" id="hud-sold">0 / 15</span>
+            <div class="sold-bar"><div class="sold-fill" id="sold-fill"></div></div>
+          </div>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value time" id="hud-time">0:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <!-- Start Overlay -->
+      <section class="overlay" id="screen-start">
+        <div class="card">
+          <div class="card-glow"></div>
+          <span class="pill-tag">DATA STRUCTURES &amp; ALGORITHMS</span>
+          <h2>🎟️ Ticket Counter: Answer to Sell</h2>
+          <p class="subtitle">Serve the <strong>FIFO Queue</strong> before customers lose their patience!</p>
+          <ul class="rules">
+            <li>Customers are <strong>ENQUEUED</strong> at the <strong>REAR</strong> and served at the <strong>FRONT</strong>.</li>
+            <li>Answer the front customer's DSA question (click or press <strong>1–4</strong>).</li>
+            <li><strong>Correct</strong> → Ticket stamped &amp; sold (+points + speed bonus), customer <strong>DEQUEUED</strong>.</li>
+            <li><strong>Wrong</strong> → Anger jumps <strong>+25%</strong>! Keep trying before the meter hits 100%.</li>
+            <li><strong>Meter 100%</strong> → Customer storms off, <strong>DEQUEUED</strong>, and you lose <strong>1 ♥</strong>.</li>
+          </ul>
+          <button class="btn-primary" id="btn-start">Open Ticket Counter</button>
+        </div>
+      </section>
+
+      <!-- End Overlay -->
+      <section class="overlay hidden" id="screen-end">
+        <div class="card">
+          <div class="card-glow"></div>
+          <h2 id="end-title">Game Over</h2>
+          <p class="subtitle" id="end-subtitle"></p>
+          <div class="final-grid">
+            <div class="final-box">
+              <span class="final-label">Tickets Sold</span>
+              <span class="final-val" id="end-sold">0 / 15</span>
+            </div>
+            <div class="final-box">
+              <span class="final-label">Lives Left</span>
+              <span class="final-val" id="end-lives">0 / 3</span>
+            </div>
+            <div class="final-box">
+              <span class="final-label">Total Score</span>
+              <span class="final-val" id="end-score">0</span>
+            </div>
+            <div class="final-box">
+              <span class="final-label">Time Elapsed</span>
+              <span class="final-val" id="end-time">0:00</span>
+            </div>
+          </div>
+          <button class="btn-primary" id="btn-restart">Play Again (R)</button>
+        </div>
+      </section>
+
+      <!-- Speech Bubble + Answer Buttons -->
+      <section class="question-area" id="question-area">
+        <div class="speech-bubble" id="speech-bubble">
+          <div class="q-meta">
+            <span class="q-customer" id="q-customer">Customer</span>
+            <span class="q-topic" id="q-topic">Queue</span>
+          </div>
+          <p class="q-text" id="q-text">Waiting for next customer...</p>
+          <div class="bubble-tail"></div>
+        </div>
+
+        <div class="answers" id="answers">
+          <button class="ans-btn" data-idx="0"><span class="key">1</span><span class="ans-text"></span></button>
+          <button class="ans-btn" data-idx="1"><span class="key">2</span><span class="ans-text"></span></button>
+          <button class="ans-btn" data-idx="2"><span class="key">3</span><span class="ans-text"></span></button>
+          <button class="ans-btn" data-idx="3"><span class="key">4</span><span class="ans-text"></span></button>
+        </div>
+      </section>
+
+      <!-- Theatre Floor & Animated Customer Queue -->
+      <section class="theatre-floor">
+        <div class="curtain-top"></div>
+
+        <!-- Illustrated Ticket Booth -->
+        <div class="booth">
+          <div class="booth-awning"></div>
+          <div class="booth-sign">TICKETS</div>
+          <div class="booth-window">
+            <div class="clerk-avatar">
+              <svg viewBox="0 0 64 64" width="52" height="52">
+                <circle cx="32" cy="24" r="14" fill="#fde68a"/>
+                <path d="M18 22c2-10 26-10 28 0" fill="#1e293b"/>
+                <circle cx="27" cy="24" r="2.2" fill="#0f172a"/>
+                <circle cx="37" cy="24" r="2.2" fill="#0f172a"/>
+                <path d="M27 30q5 4 10 0" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M14 58c0-11 8-17 18-17s18 6 18 17" fill="#6366f1"/>
+                <path d="M27 41l5 7 5-7" fill="#f8fafc"/>
+              </svg>
+            </div>
+          </div>
+          <div class="booth-ledge">COUNTER</div>
+        </div>
+
+        <!-- Velvet Rope Guide + Queue Lane -->
+        <div class="queue-stage">
+          <div class="velvet-rope"></div>
+          <div class="queue-lane" id="queue-lane"></div>
+        </div>
+
+        <div class="leaving-toast hidden" id="leaving-toast"></div>
+      </section>
+
+      <!-- Live Circular Queue Array Visualizer -->
+      <footer class="queue-visualizer">
+        <div class="qv-header">
+          <span class="qv-title">Circular Queue Buffer (FIFO)</span>
+          <span class="feedback-msg" id="feedback-msg">Press 1–4 or click an answer</span>
+          <span class="qv-meta" id="q-status">Count: 0 / 6 • Remaining: 15</span>
+        </div>
+        <div class="qv-slots" id="qv-slots"></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
